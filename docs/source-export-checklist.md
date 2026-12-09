@@ -1,26 +1,37 @@
 # Source Export Checklist
 
-The local handoff does not yet contain the FlutterFlow-generated app source. Use the FlutterFlow project owner account to export/download the project code or connect its generated GitHub repository. Then place/link the resulting files as follows:
+## FlutterFlow source
 
-1. `source/flutterflow/` — generated Flutter/Dart app source, assets, project configuration, and lockfile. Do not include machine-specific build output or local caches.
-2. `supabase/migrations/` — canonical database migrations or schema export, reviewed against the live project. Include safe synthetic seed data only.
-3. `android/` — include the Android project only if FlutterFlow's export provides it. Do not commit keystores, signing passwords, or release credentials.
-4. `builds/` currently contains the APK supplied by the user. Verify signature, package ID/version, installability, and whether it corresponds to the latest app before labelling it debug/internal-test/release. Never label a test package production-ready.
-5. Update this checklist with FlutterFlow project export date, FlutterFlow version if available, Supabase schema export date, Android package ID, and build version.
+The linked project is the prompt-and-thread style FlutterFlow environment (FFX). FlutterFlow's current developer documentation says that this environment can provide compiled builds such as APK/AAB but does not offer source-code export or GitHub source sync. The .apk in the user's Downloads folder is a compiled package, not the Flutter/Dart project source.
 
-## Before publishing source
+FlutterFlow also documents a CLI export for its separate visual FlutterFlow Studio projects. Do not assume that CLI can export this FFX project. If the project is later moved to a CLI-supported Studio project, the documented export flow is:
 
-- Search for secrets, service-role keys, access tokens, passwords, signing material, and user/customer data; remove them.
-- Confirm `.gitignore` excludes `.env`, local config with credentials, IDE/build caches, and signing files.
-- Verify README setup steps against the actual exported code rather than assumptions.
-- Confirm the selected GitHub account and make the repository private until reviewed.
+1. Install the CLI with `dart pub global activate flutterflow_cli`.
+2. Create an API token in the FlutterFlow account and store it locally; do not paste it into chat or commit it.
+3. Run the documented `flutterflow export-code --project <project_id> --dest <destination> --token <token>` command.
+4. Review the exported project and remove secrets, local caches, and machine-specific build outputs before publishing.
 
-## Not supplied yet
+Official references: [FFX source-code limitations](https://docs.flutterflow.io/ffx/for-developers) and [FlutterFlow CLI exporting](https://docs.flutterflow.io/flutterflow-cli/exporting/).
 
-- FlutterFlow source-code ZIP/repository.
-- Canonical Supabase schema and RLS policies.
-- FlutterFlow build metadata and verified APK/AAB package/version/signing details.
+## Supabase schema
+
+The live Supabase project was inspected on 2026-12-09. A read-only inventory query is committed at `supabase/schema-snapshot.sql`; instructions and the verified project reference are in `supabase/README.md`.
+
+The query output is metadata, not a restorable SQL dump. A schema-only dump can be created using the Supabase CLI as described in `supabase/README.md`. The FlutterFlow sidebar showed 24 logical tables, while the live public schema inventory returned 25 base tables; reconcile the difference before calling the schema final.
+
+## Before publishing source or database files
+
+- This GitHub repository is public; publish only materials intended for public access.
+- Search for service-role keys, database passwords, access tokens, signing material, and real user/customer data; remove them.
+- Keep APK/AAB binaries out unless there is a deliberate public distribution reason and their release status is verified.
+- Confirm `.gitignore` excludes `.env`, credentials, IDE/build caches, and signing files.
+- Review README setup steps against actual exported code and schema before declaring the delivery complete.
+
+## Still outstanding
+
+- A Flutter/Dart source export from a supported source-export environment (the current FFX project does not provide one).
+- A canonical, restore-ready Supabase schema dump; the current committed query inventories metadata only.
+- A reconciled table inventory and verified APK/AAB package, version, signature, and release status.
 - Production payment provider configuration.
 
-These are dependencies for a complete software delivery, not missing academic report sections.
-
+These are software-delivery dependencies, separate from the academic report.
