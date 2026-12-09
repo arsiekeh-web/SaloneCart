@@ -2,7 +2,7 @@
 
 This folder is the software handoff pack for the TECH307 Salone Market mobile marketplace project. It includes the APK supplied by the user, records the implemented product, visible app flows, backend inventory that can be verified from project screenshots, and the current release/testing boundaries.
 
-The linked GitHub repository is public. Its first commit will contain documentation only; the APK and raw screenshots remain in this local ZIP pending a review for identifying information and binary contents.
+The linked GitHub repository is public and currently contains documentation only. The APK and raw screenshots remain in this local ZIP pending a review for identifying information and binary contents.
 
 ## Important: this is not the FlutterFlow source export
 
