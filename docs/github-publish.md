@@ -10,7 +10,7 @@
 
 ## Current state
 
-The user supplied the public repository `arsiekeh-web/SaloneCart`, which is empty and has a `main` default branch. The local handoff ZIP contains the APK and screenshots; the public repository should contain only reviewed project documentation for now.
+The user supplied the public repository `arsiekeh-web/SaloneCart`. The documentation-only push is complete on `main` (README, eight support/configuration files, and `.gitignore`). The local handoff ZIP contains the APK and screenshots; the public repository currently contains only reviewed project documentation.
 
-The repository is ready for a documentation-only first commit. The APK and raw screenshots remain in the local ZIP. Add the FlutterFlow source export and canonical Supabase schema when available, after reviewing secrets and personal data. The supplied ZIP contains documentation, evidence, and the APK; it does not contain editable FlutterFlow source.
+The initial documentation-only publication is complete. The APK and raw screenshots remain in the local ZIP. Add the FlutterFlow source export and canonical Supabase schema when available, after reviewing secrets and personal data. The supplied ZIP contains documentation, evidence, and the APK; it does not contain editable FlutterFlow source.
 
