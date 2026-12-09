@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+key.properties
+google-services.json
+GoogleService-Info.plist
+supabase/.temp/
+build/
+.dart_tool/
+.idea/
+.vscode/
+node_modules/
+
